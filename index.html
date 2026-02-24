@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔆 Исследование · Онбординг для практиков ВШЭ</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: radial-gradient(circle at 20% 20%, #ffe5b4, #ffcbf2, #c0d9ff);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 1.5rem;
+            color: #0b0f2a;
+        }
+
+        .glow-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 56px 56px 36px 36px;
+            box-shadow: 0 30px 60px -15px #ff7b9c70, 0 0 0 2px rgba(255,220,150,0.5), 0 0 30px #ffd96680;
+            padding: 2.5rem 2rem;
+            max-width: 1500px;
+            margin: 0 auto;
+            border: 1px solid #ffffff80;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #001f3f, #3a0ca3, #f72585);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 15px #ffb3c6;
+        }
+
+        .glow-sub {
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #ffffffb3;
+            border-radius: 60px;
+            padding: 0.6rem 1.8rem;
+            width: fit-content;
+            border: 2px solid #fee440;
+            box-shadow: 0 10px 20px -8px #ffb347;
+            margin-bottom: 2rem;
+        }
+
+        .section-tag {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 3rem 0 1.8rem;
+        }
+
+        .section-tag i {
+            background: #0b0f2a;
+            color: #fee440;
+            padding: 15px;
+            border-radius: 40% 60% 40% 60%;
+            font-size: 2rem;
+            box-shadow: 0 0 0 4px #ff9e5e, 0 0 30px #ffc800;
+        }
+
+        .stake-table {
+            overflow-x: auto;
+            border-radius: 30px;
+            background: #ffffffd9;
+            box-shadow: 0 20px 30px -12px #b76e79, 0 0 0 2px #fee440;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 800px;
+        }
+
+        th {
+            background: #0b0f2a;
+            color: #fbf3d5;
+            font-weight: 700;
+            padding: 1rem 1.2rem;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        td {
+            padding: 1rem 1.2rem;
+            border-bottom: 2px solid #ffeaa5;
+            background: #ffffffd0;
+        }
+
+        .imp-box {
+            background: linear-gradient(135deg, #f9c74f, #f9844a);
+            border-radius: 40px;
+            padding: 2rem 2.2rem;
+            margin: 2rem 0;
+            color: #0b0f2a;
+            font-weight: 500;
+            border: 3px solid white;
+            box-shadow: 0 30px 30px -15px #f94144;
+        }
+
+        .quote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .quote-card {
+            background: #ffffffee;
+            border-radius: 32px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 10px 15px 0 #0b0f2a, 0 0 0 3px #fee440, 0 20px 30px -10px #f25f5c;
+            transition: all 0.2s;
+        }
+
+        .quote-card:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 15px 20px 0 #0b0f2a, 0 0 0 4px #ffb86b;
+        }
+
+        .quote-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 1.2rem;
+            color: #121212;
+            padding-left: 1rem;
+            border-left: 7px solid #f94144;
+        }
+
+        .quote-author {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #3a0ca3;
+        }
+
+        .jtbd-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .jtbd-item {
+            background: #0b0f2a;
+            border-radius: 36px;
+            padding: 2rem;
+            border: 4px solid #fee440;
+            color: white;
+            box-shadow: 0 30px 30px -15px #ff4d6d;
+        }
+
+        .jtbd-item h3 {
+            color: #fee440;
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .jtbd-item mark {
+            background: #f72585;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+        }
+
+        .insight-duo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .insight-card {
+            background: #fff2df;
+            border-radius: 40px;
+            padding: 2rem;
+            border: 4px solid #ffb86b;
+        }
+
+        .icon-big {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .segments {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .segment {
+            background: #cfe1ff;
+            border-radius: 38px;
+            padding: 2rem;
+            border: 3px solid #3a0ca3;
+            box-shadow: -10px 10px 0 #3a0ca3;
+        }
+
+        .concept-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .modul {
+            background: #ffedd5;
+            border-radius: 32px;
+            padding: 1.8rem;
+            border-bottom: 12px solid #f94144;
+            box-shadow: 0 15px 20px -10px #a4133c;
+        }
+
+        hr {
+            border: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ff9e00, #f72585, #4cc9f0, #f9c74f);
+            border-radius: 6px;
+            margin: 2.5rem 0;
+        }
+
+        .badge-neon {
+            background: #00bbf9;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #0b0f2a;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            border: 2px solid yellow;
+        }
+    </style>
+</head>
+<body>
+<div class="glow-card">
+
+    <!-- шапка — без упоминания анонимности -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <h1>🧑‍🏫✨ онбординг <br>для практиков ВШЭ</h1>
+        <div style="background: #0b0f2a; border-radius: 60px; padding: 0.6rem 1.5rem; color: #fee440; font-weight: 600; border: 3px solid #ffb86b;">
+            <i class="fas fa-chart-simple"></i> исследование ЦА · 2026
+        </div>
+    </div>
+    <div class="glow-sub">
+        <i class="fas fa-users-between-lines" style="color:#f72585;"></i> ЦА + стейкхолдеры · версия 2.0
+        <span style="background: #0b0f2a; color: #ffd966; border-radius: 30px; padding: 0.2rem 1rem;">продукт онбординга</span>
+    </div>
+
+    <!-- ========== стейкхолдеры (полная таблица) ========== -->
+    <div class="section-tag">
+        <i class="fas fa-people-arrows"></i> <span>карта стейкхолдеров</span>
+    </div>
+    <div class="stake-table">
+        <table>
+            <thead><tr><th>стейкхолдер</th><th>роль</th><th>интерес к продукту</th><th>влияние</th></tr></thead>
+            <tbody>
+                <tr><td><strong>потенциальные преподаватели-практики (без опыта)</strong></td><td>основные пользователи</td><td>🔥 высокий: понять Вышку, снизить страх</td><td>⚖️ среднее</td></tr>
+                <tr><td><strong>новые преподаватели-практики (<6 мес)</strong></td><td>тестировщики, обратная связь</td><td>🔥 высокий: нужна поддержка</td><td>💪 высокое</td></tr>
+                <tr><td><strong>опытные практики (>1 года)</strong></td><td>менторы, спикеры</td><td>📌 средний</td><td>⚖️ среднее</td></tr>
+                <tr><td><strong>академические руководители магистерских</strong></td><td>заказчики</td><td>🔥 высокий: нужны кадры</td><td>💪 высокое</td></tr>
+                <tr><td><strong>учебный офис / менеджеры</strong></td><td>организаторы</td><td>📌 средний: упрощает работу</td><td>⚖️ среднее</td></tr>
+                <tr><td><strong>департамент / институт (руководство)</strong></td><td>стратегические заказчики</td><td>📌 средний</td><td>💪 высокое</td></tr>
+                <tr><td><strong>центр поддержки цифрового обучения</strong></td><td>авторы продукта</td><td>🚀 очень высокий</td><td>💪 высокое</td></tr>
+                <tr><td><strong>проректор по учебной работе</strong></td><td>стратегический спонсор</td><td>📌 средний</td><td>🚀 очень высокое</td></tr>
+                <tr><td><strong>НИУ ВШЭ (бюджет/грант)</strong></td><td>источник финансирования</td><td>📌 средний</td><td>🚀 очень высокое</td></tr>
+                <tr><td><strong>сами практики (платный формат)</strong></td><td>прямые плательщики</td><td>📉 низкий (не готовы платить)</td><td>📉 низкое</td></tr>
+                <tr><td><strong>студенты</strong></td><td>конечные бенефициары</td><td>🔥 косвенно высокий</td><td>📉 низкое</td></tr>
+                <tr><td><strong>методисты / педдизайнеры</strong></td><td>эксперты разработки</td><td>🔥 высокий</td><td>⚖️ среднее</td></tr>
+                <tr><td><strong>HR / отдел кадров</strong></td><td>оформление</td><td>📉 низкий</td><td>⚖️ среднее</td></tr>
+                <tr><td><strong>IT‑отдел / поддержка Smart LMS</strong></td><td>техплатформа</td><td>📉 низкий</td><td>⚖️ среднее</td></tr>
+                <tr><td><strong>коллеги‑преподаватели (академические)</strong></td><td>формируют культуру</td><td>📌 средний</td><td>⚖️ среднее</td></tr>
+                <tr><td><strong>внешние эксперты / другие вузы</strong></td><td>ориентир</td><td>📉 низкий</td><td>📉 низкое</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ========== продуктовая импликация ========== -->
+    <div class="imp-box">
+        <span class="badge-neon"><i class="fas-regular fa-bullhorn"></i> MVP</span>
+        <p style="font-size: 1.5rem; margin: 0.5rem 0;"><strong>первичная ЦА (пользователи):</strong> потенциальные практики без опыта<br>
+        <strong>вторичная ЦА (заказчики):</strong> академические руководители магистратур</p>
+        <p style="font-size: 1.2rem;">«MVP курса должен снизить "трение входа" для практика, но продаваться как "инструмент подготовки кадров" для руководителей».</p>
+    </div>
+
+    <!-- ========== цитаты (анонимно, только роль) ========== -->
+    <div class="section-tag">
+        <i class="fas-regular fa-message"></i> <span>голос респондентов</span>
+    </div>
+    <div class="quote-grid">
+        <div class="quote-card">
+            <div class="quote-text">«…возникает желание своим накопленным опытом делиться с другими… дать ребятам насмотренность через призму профессионального опыта.»</div>
+            <div class="quote-author"><i class="fas fa-star"></i> опытный практик</div>
+        </div>
+        <div class="quote-card">
+            <div class="quote-text">«Для меня преподавание — это инвестиция… я создаю умных людей, умные люди создают что-то для меня.»</div>
+            <div class="quote-author"><i class="fas fa-rocket"></i> опытный практик</div>
+        </div>
+        <div class="quote-card">
+            <div class="quote-text">«…когда преподаёшь, становишься как бы на уровень лучше… нетворк заодно произвести.»</div>
+            <div class="quote-author"><i class="fas fa-chart-line"></i> новичок (<1 года)</div>
+        </div>
+        <div class="quote-card">
+            <div class="quote-text">«Опасения о нехватке времени… не аукнется ли мне это чем-нибудь потом?»</div>
+            <div class="quote-author"><i class="fas fa-hourglass-half"></i> потенциальный практик</div>
+        </div>
+        <div class="quote-card">
+            <div class="quote-text">«Точка входа высокая, непонятно… нельзя написать и пойти преподавать… сарафанное радио.»</div>
+            <div class="quote-author"><i class="fas fa-door-closed"></i> потенциальный практик</div>
+        </div>
+        <div class="quote-card">
+            <div class="quote-text">«…заполнять огромную ветку достижений… далеко не каждый практик готов тратить несколько часов.»</div>
+            <div class="quote-author"><i class="fas fa-file-signature"></i> организатор практиков</div>
+        </div>
+        <div class="quote-card">
+            <div class="quote-text">«Они не хотят знать, что нужно в Smart LMS регистрировать… даже Google-табличку не заполнят. Вся организационная работа на мне.»</div>
+            <div class="quote-author"><i class="fas fa-laptop"></i> организатор</div>
+        </div>
+        <div class="quote-card">
+            <div class="quote-text">«Если бы всё скопом свалилось… было бы тяжеловато. Мне на старте очень помогал коллега.»</div>
+            <div class="quote-author"><i class="fas fa-hand-holding-heart"></i> новичок</div>
+        </div>
+        <div class="quote-card">
+            <div class="quote-text">«Методические рекомендации буклетного формата… тезисно.»</div>
+            <div class="quote-author"><i class="fas fa-booklet"></i> новичок</div>
+        </div>
+        <div class="quote-card">
+            <div class="quote-text">«Статус преподавателя Вышки… всегда очень хорошо работает. Где бы ни сказал — уже смотрят "вау".»</div>
+            <div class="quote-author"><i class="fas fa-crown"></i> опытный практик</div>
+        </div>
+        <div class="quote-card">
+            <div class="quote-text">«Вышка — это статус, верифицированный аккаунт.»</div>
+            <div class="quote-author"><i class="fas fa-badge-check"></i> опытный практик</div>
+        </div>
+    </div>
+
+    <!-- ========== JTBD ========== -->
+    <div class="section-tag"><i class="fas fa-briefcase"></i> <span>Jobs To Be Done</span></div>
+    <div class="jtbd-row">
+        <div class="jtbd-item">
+            <h3>🚀 потенциальный практик <span style="background:#f72585; padding:0.2rem 1rem; border-radius:30px; font-size:1.2rem;">без опыта</span></h3>
+            <p><mark>наймите</mark> Вышку и этот курс, чтобы помочь структурировать знания и безопасно войти в академическую среду, дав понятный путь и статус.</p>
+            <p>⚡ функционально: пошаговая инструкция + шаблоны. ❤️ эмоционально: уверенность, статус «преподаватель ВШЭ».</p>
+        </div>
+        <div class="jtbd-item">
+            <h3>⚙️ новый практик <span style="background:#4cc9f0; padding:0.2rem 1rem; border-radius:30px; font-size:1.2rem;">опыт <1 года</span></h3>
+            <p><mark>наймите</mark> онбординг-курс, чтобы снять операционную нагрузку и дать готовые решения (шаблоны ПУДов, инструкции по LMS), иначе выгорю.</p>
+            <p>⚡ функционально: быстро заполнять ПУДы, знать контакты. ❤️ эмоционально: снижение тревоги, поддержка сообщества.</p>
+        </div>
+    </div>
+
+    <!-- ========== таблица инсайтов боли/выгоды/барьеры ========== -->
+    <div class="section-tag"><i class="fas fa-table"></i> <span>боли / выгоды / барьеры</span></div>
+    <div class="insight-duo">
+        <div class="insight-card">
+            <div class="icon-big">😥😰</div>
+            <h3>потенциальные</h3>
+            <p><span class="badge-neon">боли</span> непрозрачность входа, страх времени, боязнь бюрократии, синдром самозванца.</p>
+            <p><span class="badge-neon">выгоды</span> статус ВШЭ, нетворкинг, систематизация, передача опыта.</p>
+            <p><span class="badge-neon">барьеры</span> сарафан, требования магистратуры, низкая зарплата, страх «академичности».</p>
+        </div>
+        <div class="insight-card">
+            <div class="icon-big">😫💸</div>
+            <h3>новые практики (<1 года)</h3>
+            <p><span class="badge-neon">боли</span> бюрократическая каша (ПУДы, конструктор), Smart LMS сложен, подготовка 5-6× времени, конфликт оценок.</p>
+            <p><span class="badge-neon">выгоды</span> всё то же + удовольствие от общения, поиск сотрудников, академическое развитие.</p>
+            <p><span class="badge-neon">барьеры</span> трудозатраты ≠ оплата, нет «одного окна», сложность без шаблонов, негибкость форматов.</p>
+        </div>
+    </div>
+
+    <!-- ========== сегментация кто платит ========== -->
+    <div class="section-tag"><i class="fas fa-sack-dollar"></i> <span>сегментация: кто платит, за что, при каких условиях</span></div>
+    <div class="segments">
+        <div class="segment">
+            <h3>🏛️ прямые плательщики (бюджет)</h3>
+            <p><strong>НИУ ВШЭ</strong> (программы, департаменты)</p>
+            <p><em>за что:</em> снижение «трения» и рисков при привлечении практиков — чтобы сотрудник не испугался, не отвлекал руководителей, качественно вёл и оставался.</p>
+            <p><em>условия:</em> курс встроен в систему, показан измеримый результат (напр. «10 практиков успешно ведут»).</p>
+        </div>
+        <div class="segment">
+            <h3>⏳ косвенные плательщики (время)</h3>
+            <p><strong>сами преподаватели-практики</strong></p>
+            <p><em>за что платят временем:</em> быстрый путь к статусу и сообществу — план, шаблоны, понимание кухни, нетворкинг.</p>
+            <p><em>условия:</em> курс сжатый, практичный, без воды, упор на инструкции, а не на теорию педагогики.</p>
+        </div>
+    </div>
+
+    <!-- ========== выводы ========== -->
+    <div class="section-tag"><i class="fas fa-clipboard-list"></i> <span>выводы</span></div>
+    <div style="background:#ffe5d9; border-radius: 48px; padding:2rem; border:6px solid #f9844a;">
+        <ul style="list-style:none; font-size:1.2rem;">
+            <li><i class="fas fa-bolt" style="color:#f72585;"></i> <strong>мотивация — три кита:</strong> статус, нетворкинг, передача опыта (инвестиция).</li>
+            <li><i class="fas fa-bolt" style="color:#f72585;"></i> <strong>главный барьер — страх «чёрного ящика»:</strong> пугает непредсказуемость времени и бюрократия, нужен «скафандр».</li>
+            <li><i class="fas fa-bolt" style="color:#f72585;"></i> <strong>новички тонут в операционке:</strong> подготовка и бюрократия в разы больше аудиторных часов — нужны шаблоны, а не педтеория.</li>
+            <li><i class="fas fa-bolt" style="color:#f72585;"></i> <strong>двойная природа продукта:</strong> ключевые игроки (академические руководители) — каналы сбыта, пользователи (практики) — «продукт» для них.</li>
+            <li><i class="fas fa-bolt" style="color:#f72585;"></i> <strong>«сарафан» не масштабируется:</strong> теряем пласт практиков без нужных знакомств.</li>
+        </ul>
+    </div>
+
+    <!-- ========== коррекция концепции версия 2.0 ========== -->
+    <div class="section-tag"><i class="fas fa-sync"></i> <span>версия 2.0 — инструментальная поддержка</span></div>
+    <div style="background: #0b0f2a; border-radius: 48px; padding: 2rem; color: white; margin-bottom: 2rem;">
+        <p style="font-size:1.5rem;"><strong>смещение фокуса:</strong> с «обучения» на <span style="color:#fee440;">инструментальную поддержку и снятие барьеров</span>.</p>
+        <p>цель: минимизировать время и усилия для успешного старта, создать условия для быстрой интеграции.</p>
+    </div>
+
+    <div class="concept-cards">
+        <div class="modul"><i class="fas fa-compass" style="font-size:2rem; color:#f72585;"></i> <h3>Модуль 0 · вводный</h3>видео-приветствие, истории успеха, выгоды (статус, нетворкинг, шаблоны). Без педтеории.</div>
+        <div class="modul"><i class="fas fa-file-alt" style="font-size:2rem; color:#3a0ca3;"></i> <h3>Модуль 1 · бюрократический навигатор</h3>чек-лист первого месяца, шаблоны заявлений и ПУДа, видео «Smart LMS за 15 минут», глоссарий.</div>
+        <div class="modul"><i class="fas fa-cubes" style="font-size:2rem; color:#f9844a;"></i> <h3>Модуль 2 · методический конструктор</h3>конструктор силлабуса, банк идей «20 форматов», памятка по обратной связи.</div>
+        <div class="modul"><i class="fas fa-user-group" style="font-size:2rem; color:#4cc9f0;"></i> <h3>Модуль 3 · навигация по сообществу</h3>карта контактов, Telegram‑чат выпускников, календарь событий.</div>
+    </div>
+
+    <hr>
+    <!-- футер полностью удалён, ничего не добавлено -->
+</div>
+</body>
+</html>
